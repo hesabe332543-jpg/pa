@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="رفيقي كود: محرر برمجة عربي بسيط لإنشاء وتجربة مشاريع الويب.">
+  <title>رفيقي كود | محرر الويب</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="رفيقي كود - الرئيسية">
+        <span class="brand-mark">ر</span>
+        <span class="brand-copy"><strong>رفيقي كود</strong><small>مساحتك لصناعة الويب</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="save-state" id="saveState"><i></i> محفوظ محلياً</span>
+        <button class="icon-button mobile-only" id="sidebarToggle" aria-label="إظهار الملفات" title="الملفات">☰</button>
+        <button class="button button-quiet" id="openProjectBtn">فتح مشروع</button>
+        <button class="button button-primary" id="exportBtn">تصدير ZIP <span aria-hidden="true">↓</span></button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar" id="sidebar">
+        <div class="side-heading">
+          <div><span class="eyebrow">مساحة العمل</span><h1>مشروعي</h1></div>
+          <button class="icon-button" id="newFileBtn" title="ملف جديد" aria-label="ملف جديد">＋</button>
+        </div>
+        <div class="project-card">
+          <span class="project-icon">⌘</span>
+          <div class="project-meta"><strong id="projectName">مشروعي الأول</strong><small id="fileCount">3 ملفات</small></div>
+          <button class="dots-button" id="projectMenuBtn" aria-label="خيارات المشروع">•••</button>
+        </div>
+        <div class="file-heading"><span>الملفات</span><button id="addFileText" class="text-button">＋ جديد</button></div>
+        <nav class="file-list" id="fileList" aria-label="ملفات المشروع"></nav>
+        <div class="sidebar-bottom">
+          <div class="tip-card"><span class="tip-icon">✦</span><div><strong>ابدأ بفكرة صغيرة</strong><p>عدّل الكود وشاهد النتيجة فوراً في المعاينة.</p></div></div>
+          <button class="side-link" id="helpBtn"><span>ⓘ</span> دليل الاستخدام</button>
+          <button class="side-link" id="aboutBtn"><span>◇</span> حول رفيقي كود <span class="version">1.0</span></button>
+        </div>
+      </aside>
+
+      <section class="main-panel">
+        <div class="mobile-project-title"><span class="project-icon">⌘</span><strong id="mobileProjectName">مشروعي الأول</strong></div>
+        <div class="tabbar">
+          <div class="tabs" id="tabs" role="tablist" aria-label="الملفات المفتوحة"></div>
+          <div class="editor-tools">
+            <span class="language-pill" id="languagePill">HTML</span>
+            <button class="tool-button" id="formatBtn" title="ترتيب النص">ترتيب</button>
+            <button class="tool-button" id="downloadFileBtn" title="تنزيل الملف الحالي">تنزيل</button>
+          </div>
+        </div>
+        <div class="editor-area">
+          <div class="editor-topline"><span id="currentFileName">index.html</span><span class="editor-hint">اكتب الكود هنا</span></div>
+          <div class="code-wrap">
+            <pre class="line-numbers" id="lineNumbers" aria-hidden="true">1</pre>
+            <textarea id="codeEditor" class="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="محرر الكود" dir="ltr"></textarea>
+          </div>
+          <div class="editor-footer"><span id="cursorInfo">السطر 1 · العمود 1</span><span>UTF-8</span><span id="editorStatus">جاهز</span></div>
+        </div>
+        <section class="preview-section">
+          <div class="preview-heading">
+            <div class="preview-title"><span class="live-dot"></span><strong>المعاينة المباشرة</strong><small>تظهر نتيجة مشروعك هنا</small></div>
+            <div class="preview-actions"><button class="tool-button" id="refreshPreviewBtn">↻ تحديث</button><button class="tool-button" id="newTabBtn">فتح في نافذة</button></div>
+          </div>
+          <div class="preview-frame-wrap"><iframe id="previewFrame" title="معاينة المشروع" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <input type="file" id="projectInput" accept=".zip,.json,application/zip,application/json" hidden>
+  <input type="file" id="singleFileInput" accept=".html,.htm,.css,.js,.txt,.json,.md,.svg" hidden>
+
+  <dialog class="app-dialog" id="appDialog">
+    <div class="dialog-head"><h2 id="dialogTitle">رفيقي كود</h2><button class="icon-button" id="dialogClose" aria-label="إغلاق">×</button></div>
+    <div class="dialog-content" id="dialogContent"></div>
+    <div class="dialog-actions" id="dialogActions"></div>
+  </dialog>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
