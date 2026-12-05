@@ -193,8 +193,7 @@ small{display:block;color:#74858d}` },
       {label:"حذف الملف", primary:true, action:() => {
         project.files = project.files.filter(f => f.name !== name);
         openFiles = openFiles.filter(n => n !== name);
-        activeFile = project.files[0].name;
-        closeDialog(); openFile(activeFile); saveProject(); toast("تم حذف الملف.");
+        closeDialog(); openFile(project.files[0].name); saveProject(); toast("تم حذف الملف.");
       }}
     ]);
   }
@@ -362,7 +361,9 @@ small{display:block;color:#74858d}` },
         const parsed = JSON.parse(await file.text());
         if (!parsed || !Array.isArray(parsed.files)) throw new Error("ملف المشروع JSON غير صحيح.");
         const files = parsed.files.filter(f => f && typeof f.name === "string" && typeof f.content === "string" && /^[\w\-. ]{1,80}$/.test(f.name)).slice(0,MAX_FILES);
+        const totalBytes = files.reduce((sum, f) => sum + new TextEncoder().encode(f.content).length, 0);
         if (!files.length) throw new Error("لا توجد ملفات صالحة في المشروع.");
+        if (totalBytes > MAX_PROJECT_BYTES) throw new Error("حجم المشروع أكبر من 2 ميجابايت.");
         project = {name: typeof parsed.name === "string" ? parsed.name.slice(0,60) : "مشروع مستورد", files};
       } else {
         const files = await importZip(await file.arrayBuffer());
@@ -413,8 +414,9 @@ small{display:block;color:#74858d}` },
     syncActiveToProject();
     const blob = new Blob([buildPreview()], {type:"text/html"});
     const url = URL.createObjectURL(blob);
-    const win = window.open(url, "_blank", "noopener");
-    if (!win) { URL.revokeObjectURL(url); toast("اسمح بفتح النوافذ المنبثقة لهذا الموقع.", "error"); return; }
+    const link = document.createElement("a");
+    link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer";
+    document.body.appendChild(link); link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   });
   $("sidebarToggle").addEventListener("click", () => $("sidebar").classList.toggle("open"));
