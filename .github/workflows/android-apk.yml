@@ -8,6 +8,7 @@ on:
       - "index.html"
       - "style.css"
       - "app.js"
+      - "app-enhance.js"
       - ".github/workflows/android-apk.yml"
   workflow_dispatch:
 
@@ -44,7 +45,7 @@ jobs:
       - name: Copy web app into Android assets
         run: |
           mkdir -p android/app/src/main/assets/www
-          cp index.html style.css app.js favicon.svg android/app/src/main/assets/www/
+          cp index.html style.css app.js app-enhance.js favicon.svg android/app/src/main/assets/www/
 
       - name: Build installable debug APK
         run: gradle -p android --no-daemon assembleDebug
