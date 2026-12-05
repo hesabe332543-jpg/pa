@@ -193,7 +193,7 @@ small{display:block;color:#74858d}` },
       {label:"حذف الملف", primary:true, action:() => {
         project.files = project.files.filter(f => f.name !== name);
         openFiles = openFiles.filter(n => n !== name);
-        closeDialog(); openFile(project.files[0].name); saveProject(); toast("تم حذف الملف.");
+        closeDialog(); openFile(project.files[0].name); refreshPreview(); saveProject(); toast("تم حذف الملف.");
       }}
     ]);
   }
@@ -424,7 +424,7 @@ small{display:block;color:#74858d}` },
   $("aboutBtn").addEventListener("click", about);
   $("dialogClose").addEventListener("click", closeDialog);
   $("appDialog").addEventListener("click", event => { if (event.target === $("appDialog")) closeDialog(); });
-  window.addEventListener("beforeunload", syncActiveToProject);
+  window.addEventListener("beforeunload", () => { syncActiveToProject(); saveProject(false); });
 
   loadProject();
   renderFiles();
