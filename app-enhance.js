@@ -86,8 +86,7 @@
     create.onclick=()=>{
       const name=$("projectNameInput").value.trim();if(!name){$("projectNameInput").focus();return;}
       if(current)saveLibrary(current);
-      const starter=read();
-      const files=starter&&Array.isArray(starter.files)?starter.files.map(f=>({name:f.name,content:f.content})):[
+      const files=[
         {name:"index.html",content:"<!doctype html>\n<html lang='ar' dir='rtl'>\n<head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>مشروعي</title></head>\n<body><h1>مرحباً بك</h1></body>\n</html>"},
         {name:"style.css",content:"body{font-family:Arial;background:#101820;color:#66f0ff;text-align:center;padding:40px}"},
         {name:"script.js",content:"console.log('Rafiki Code');"}
