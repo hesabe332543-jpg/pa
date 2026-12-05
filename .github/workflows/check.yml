@@ -1,0 +1,36 @@
+name: Project checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get source
+        uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: node --check app.js
+      - name: Check page references
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const js = fs.readFileSync('app.js', 'utf8');
+          const ids = [...js.matchAll(/\$\("([^"]+)"\)/g)].map(m => m[1]);
+          const missing = [...new Set(ids)].filter(id => !new RegExp('id=["\\']' + id + '["\\']').test(html));
+          if (missing.length) {
+            console.error('Missing HTML element IDs:', missing.join(', '));
+            process.exit(1);
+          }
+          for (const path of ['style.css', 'app.js', 'favicon.svg']) {
+            if (!fs.existsSync(path)) throw new Error('Missing project file: ' + path);
+          }
+          console.log('All required page elements and local assets are present.');
+          NODE
