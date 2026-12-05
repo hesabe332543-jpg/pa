@@ -86,7 +86,7 @@ small{display:block;color:#74858d}` },
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed.name === "string" && Array.isArray(parsed.files) && parsed.files.length) {
         const valid = parsed.files.filter(f => f && typeof f.name === "string" && typeof f.content === "string" && /^[\w\-. ]{1,80}$/.test(f.name));
-        if (valid.length) project = { name: parsed.name.slice(0, 60), files: valid.slice(0, MAX_FILES) };
+        if (valid.length) project = { id: parsed.id || ("p-" + Date.now()), name: parsed.name.slice(0, 60), files: valid.slice(0, MAX_FILES) };
       }
     } catch (error) { console.warn("تعذّر تحميل الحفظ المحلي", error); }
     if (!getFile(activeFile)) activeFile = project.files[0].name;
