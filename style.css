@@ -47,3 +47,10 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 #editorScreen.active{display:grid}
 @media(max-width:760px){.topbar{height:auto;min-height:64px;flex-wrap:wrap;padding:8px 12px;gap:5px}.main-nav{order:3;width:100%;justify-content:center;border-top:1px solid #20313b;padding-top:5px}.nav-button{flex:1;padding:7px 5px;font-size:11px}.top-actions .save-state{display:none}.page-screen{padding:22px 13px 32px}.hero-card{min-height:0;padding:23px 19px}.hero-copy h1{font-size:25px}.hero-copy p{font-size:12px}.hero-art{width:105px}.art-window{width:105px;height:110px;border-radius:14px}.art-window b{font-size:29px}.art-window span{font-size:10px}.art-window small{font-size:7px}.art-dots{top:8px;right:9px}.art-dots i{width:5px;height:5px}.home-stats{gap:7px;margin:12px 0 24px}.home-stats div{display:grid;gap:4px;padding:10px 9px}.home-stats strong{font-size:19px}.home-stats span{font-size:9px}.home-section{margin-top:22px}.section-heading h2{font-size:16px}.home-project-card{padding:11px;gap:8px}.home-project-info strong{font-size:11px}.home-project-info small{font-size:9px}.home-project-card .button{font-size:9px;padding:8px}.quick-grid{grid-template-columns:repeat(2,1fr);gap:8px}.quick-card{min-height:112px;padding:12px}.quick-card b{font-size:11px}.quick-card small{font-size:9px}.page-title-row h1{font-size:21px}.project-list-card{align-items:flex-start;flex-wrap:wrap}.project-list-card .project-meta{min-width:55%}.project-card-actions{width:100%;padding-right:45px}.import-hint{align-items:flex-start}.import-hint span{flex-basis:100%}}
 @media(max-width:390px){.hero-art{display:none}.hero-copy{max-width:none}.topbar .brand-copy small{display:none}.top-actions .button{padding:7px 8px;font-size:9px}}
+
+.workspace{display:none}
+.workspace.active{display:grid}
+.import-file-list{max-height:42vh;overflow:auto;padding:0 22px 0 0;direction:rtl}
+.import-file-list li{padding:5px 0;border-bottom:1px solid #263744;word-break:break-word}
+.import-file-list li small{color:#7f9aa6;margin-right:8px}
+@media(max-width:650px){.workspace.active{display:block}.sidebar{top:105px}.workspace{min-height:calc(100vh - 105px)}}
