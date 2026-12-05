@@ -54,3 +54,5 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 .import-file-list li{padding:5px 0;border-bottom:1px solid #263744;word-break:break-word}
 .import-file-list li small{color:#7f9aa6;margin-right:8px}
 @media(max-width:650px){.workspace.active{display:block}.sidebar{top:105px}.workspace{min-height:calc(100vh - 105px)}}
+
+@media(max-width:650px){#editorScreen.active{display:block}}
