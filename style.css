@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 :root{color-scheme:dark;--bg:#0b1117;--panel:#111a23;--panel-2:#15212c;--panel-3:#1a2935;--line:#263744;--text:#eaf3f7;--muted:#91a5b2;--cyan:#66f0ff;--cyan-2:#24c9dc;--green:#65dfaa;--red:#ff7d87;--radius:16px;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}
