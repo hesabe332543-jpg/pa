@@ -219,7 +219,7 @@ small{display:block;color:#74858d}` },
     const safeCss = css.replace(/<\/style/gi, "<\\/style");
     const safeJs = js.replace(/<\/script/gi, "<\\/script");
     const styleTag = css ? "<style>\n" + safeCss + "\n</style>" : "";
-    const scriptTag = js ? "<script>\n" + safeJs + "\n<\\/script>" : "";
+    const scriptTag = js ? "<script>\n" + safeJs + "\n</script>" : "";
     if (/<\/head>/i.test(html)) html = html.replace(/<\/head>/i, styleTag + "\n</head>");
     else html = styleTag + html;
     if (/<\/body>/i.test(html)) html = html.replace(/<\/body>/i, scriptTag + "\n</body>");
