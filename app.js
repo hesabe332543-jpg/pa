@@ -149,7 +149,7 @@ small{display:block;color:#74858d}` },
     if (file) file.content = $("codeEditor").value;
     updateLines(); updateCursor(); scheduleSave();
     $("editorStatus").textContent = "تم التعديل";
-    schedulePreview();
+    if (localStorage.getItem("rafiki-live-preview") !== "0") schedulePreview();
   }
   function createFile() {
     showDialog("إنشاء ملف جديد", '<label class="field-label" for="newFileName">اسم الملف مع الامتداد، مثل page.html</label><input class="dialog-input" id="newFileName" maxlength="80" placeholder="page.html" dir="ltr">', [
