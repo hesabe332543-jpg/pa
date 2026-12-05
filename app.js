@@ -400,6 +400,7 @@ small{display:block;color:#74858d}` },
     }
   });
   $("newFileBtn").addEventListener("click", createFile);
+  $("deleteFileBtn").addEventListener("click", confirmDelete);
   $("addFileText").addEventListener("click", createFile);
   $("projectMenuBtn").addEventListener("click", projectMenu);
   $("formatBtn").addEventListener("click", formatCurrent);
