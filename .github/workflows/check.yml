@@ -24,9 +24,11 @@ jobs:
           const html = fs.readFileSync('index.html', 'utf8');
           const js = fs.readFileSync('app.js', 'utf8');
           const ids = [...js.matchAll(/\$\("([^"]+)"\)/g)].map(m => m[1]);
-          const missing = [...new Set(ids)].filter(id => !html.includes('id="' + id + '"'));
-          if (missing.length) {
-            console.error('Missing HTML element IDs:', missing.join(', '));
+          const dynamicIds = ['newFileName', 'renameProject'];
+          const missing = [...new Set(ids)].filter(id => !html.includes('id="' + id + '"') && !dynamicIds.includes(id));
+          const missingDynamic = dynamicIds.filter(id => !js.includes('id="' + id + '"'));
+          if (missing.length || missingDynamic.length) {
+            console.error('Missing HTML IDs:', missing.join(', '), 'Missing dynamic dialog IDs:', missingDynamic.join(', '));
             process.exit(1);
           }
           for (const path of ['style.css', 'app.js', 'favicon.svg']) {
