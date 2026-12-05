@@ -1,0 +1,119 @@
+(() => {
+  "use strict";
+  const KEY = "rafiki-code-project-v1";
+  const LIBRARY = "rafiki-code-project-library-v1";
+  const $ = id => document.getElementById(id);
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (_) { return null; } };
+  const readLibrary = () => { try { const x=JSON.parse(localStorage.getItem(LIBRARY)||"[]"); return Array.isArray(x)?x:[]; } catch (_) { return []; } };
+  let projects = readLibrary();
+  let current = read();
+  function saveLibrary(item) {
+    if (!item || !Array.isArray(item.files)) return;
+    item.id = item.id || ("p-" + Date.now());
+    item.updatedAt = Date.now();
+    const i = projects.findIndex(p => p.id === item.id);
+    if (i >= 0) projects[i] = JSON.parse(JSON.stringify(item));
+    else projects.unshift(JSON.parse(JSON.stringify(item)));
+    projects = projects.slice(0,30);
+    try { localStorage.setItem(LIBRARY,JSON.stringify(projects)); } catch (_) {}
+    current = item;
+    refresh();
+  }
+  const originalSet = Storage.prototype.setItem;
+  Storage.prototype.setItem = function(key,value) {
+    originalSet.call(this,key,value);
+    if (key === KEY) { try { saveLibrary(JSON.parse(value)); } catch (_) {} }
+  };
+  function screen(name) {
+    document.querySelectorAll(".page-screen,.workspace").forEach(el=>el.classList.remove("active"));
+    const target = name==="editor" ? $("editorScreen") : $(name+"Screen");
+    if (target) target.classList.add("active");
+    document.querySelectorAll(".nav-button").forEach(b=>b.classList.toggle("active",b.dataset.screen===name));
+    $("sidebar")?.classList.remove("open");
+    if (name==="projects") renderProjects();
+    if (name==="home") refresh();
+    window.scrollTo(0,0);
+  }
+  function refresh() {
+    current = read() || current;
+    projects = readLibrary();
+    if (current) {
+      $("homeProjectName").textContent = current.name || "مشروع بلا اسم";
+      $("homeProjectMeta").textContent = (current.files||[]).length + " ملفات · محفوظ على هذا الجهاز";
+      $("homeFileCount").textContent = (current.files||[]).length;
+    }
+    $("homeProjectCount").textContent = Math.max(projects.length,current?1:0);
+  }
+  function renderProjects() {
+    const host=$("projectsList"); if(!host)return;
+    host.innerHTML="";
+    current=read()||current; projects=readLibrary();
+    const all=[...(current?[current]:[]),...projects.filter(p=>!current||p.id!==current.id)];
+    const seen=new Set();
+    all.forEach((p,index)=>{
+      const id=p.id||("legacy-"+index); if(seen.has(id))return; seen.add(id);
+      const card=document.createElement("article"); card.className="project-list-card";
+      const icon=document.createElement("span");icon.className="home-project-icon";icon.textContent="⌘";
+      const meta=document.createElement("div");meta.className="project-meta";
+      const title=document.createElement("strong");title.textContent=p.name||"مشروع";
+      const sub=document.createElement("small");sub.textContent=(p.files||[]).length+" ملفات · مشروع محفوظ محلياً";
+      meta.append(title,sub);
+      const actions=document.createElement("div");actions.className="project-card-actions";
+      const open=document.createElement("button");open.className="button button-primary";open.textContent="فتح المشروع";
+      open.addEventListener("click",()=>{
+        if(!current||p.id!==current.id){originalSet.call(localStorage,KEY,JSON.stringify(p));}
+        location.reload();
+      });
+      const inspect=document.createElement("button");inspect.className="button button-quiet";inspect.textContent="عرض الملفات";
+      inspect.addEventListener("click",()=>{
+        const files=(p.files||[]).map(f=>"<li><span dir='ltr'></span></li>");
+        const dlg=$("appDialog"),titleEl=$("dialogTitle"),body=$("dialogContent"),acts=$("dialogActions");
+        titleEl.textContent="ملفات "+(p.name||"المشروع");body.innerHTML="<p>محتويات المشروع المحفوظ:</p><ul class='import-file-list'>"+(p.files||[]).map(f=>"<li><span dir='ltr'></span></li>").join("")+"</ul>";
+        body.querySelectorAll("li span").forEach((el,i)=>el.textContent=(p.files||[])[i].name);
+        acts.innerHTML="";const b=document.createElement("button");b.className="button button-primary";b.textContent="إغلاق";b.onclick=()=>dlg.close();acts.appendChild(b);dlg.showModal();
+      });
+      actions.append(open,inspect);card.append(icon,meta,actions);host.appendChild(card);
+    });
+    if(!all.length)host.textContent="لا توجد مشاريع محفوظة بعد.";
+  }
+  function newProject() {
+    const dlg=$("appDialog"),title=$("dialogTitle"),body=$("dialogContent"),actions=$("dialogActions");
+    title.textContent="مشروع جديد";
+    body.innerHTML="<label class='field-label' for='projectNameInput'>اسم المشروع</label><input class='dialog-input' id='projectNameInput' maxlength='60' value='مشروع جديد'>";
+    actions.innerHTML="";
+    const cancel=document.createElement("button");cancel.className="button button-quiet";cancel.textContent="إلغاء";cancel.onclick=()=>dlg.close();
+    const create=document.createElement("button");create.className="button button-primary";create.textContent="إنشاء";
+    create.onclick=()=>{
+      const name=$("projectNameInput").value.trim();if(!name){$("projectNameInput").focus();return;}
+      if(current)saveLibrary(current);
+      const starter=read();
+      const files=starter&&Array.isArray(starter.files)?starter.files.map(f=>({name:f.name,content:f.content})):[
+        {name:"index.html",content:"<!doctype html>\n<html lang='ar' dir='rtl'>\n<head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>مشروعي</title></head>\n<body><h1>مرحباً بك</h1></body>\n</html>"},
+        {name:"style.css",content:"body{font-family:Arial;background:#101820;color:#66f0ff;text-align:center;padding:40px}"},
+        {name:"script.js",content:"console.log('Rafiki Code');"}
+      ];
+      const fresh={id:"p-"+Date.now(),name,files};
+      originalSet.call(localStorage,KEY,JSON.stringify(fresh));dlg.close();location.reload();
+    };
+    actions.append(cancel,create);dlg.showModal();
+  }
+  document.querySelectorAll("[data-screen]").forEach(b=>b.addEventListener("click",()=>screen(b.dataset.screen)));
+  $("openEditorHome").addEventListener("click",()=>screen("editor"));
+  $("homeOpenCurrent").addEventListener("click",()=>screen("editor"));
+  $("homeImport").addEventListener("click",()=>$("projectInput").click());
+  $("projectsImportBtn").addEventListener("click",()=>$("projectInput").click());
+  $("homeNewProject").addEventListener("click",newProject);
+  $("projectsNewBtn").addEventListener("click",newProject);
+  $("homePreview").addEventListener("click",()=>{screen("editor");$("refreshPreviewBtn").click();});
+  $("homeExport").addEventListener("click",()=>$("exportBtn").click());
+  $("homeHelp").addEventListener("click",()=>$("helpBtn").click());
+  $("fontSizeSetting").addEventListener("change",e=>{ $("codeEditor").style.fontSize=e.target.value+"px";localStorage.setItem("rafiki-font-size",e.target.value);});
+  $("livePreviewSetting").addEventListener("change",e=>localStorage.setItem("rafiki-live-preview",e.target.checked?"1":"0"));
+  $("settingsExportJson").addEventListener("click",()=>$("exportBtn").click());
+  $("settingsAbout").addEventListener("click",()=>$("aboutBtn").click());
+  const fs=localStorage.getItem("rafiki-font-size");if(fs){$("fontSizeSetting").value=fs;$("codeEditor").style.fontSize=fs+"px";}
+  $("livePreviewSetting").checked=localStorage.getItem("rafiki-live-preview")!=="0";
+  window.addEventListener("focus",refresh);
+  refresh();
+  screen("home");
+})();
