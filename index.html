@@ -16,6 +16,7 @@
         <span class="brand-mark">ر</span>
         <span class="brand-copy"><strong>رفيقي كود</strong><small>مساحتك لصناعة الويب</small></span>
       </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي"><button class="nav-button active" data-screen="home">الرئيسية</button><button class="nav-button" data-screen="projects">مشاريعي</button><button class="nav-button" data-screen="settings">الإعدادات</button></nav>
       <div class="top-actions">
         <span class="save-state" id="saveState"><i></i> محفوظ محلياً</span>
         <button class="icon-button mobile-only" id="sidebarToggle" aria-label="إظهار الملفات" title="الملفات">☰</button>
@@ -24,7 +25,18 @@
       </div>
     </header>
 
-    <main class="workspace">
+    
+<main class="home-screen page-screen active" id="homeScreen">
+  <section class="hero-card"><div class="hero-copy"><span class="hero-kicker">مساحتك لصناعة الويب</span><h1>حوّل فكرتك إلى موقع حقيقي</h1><p>اكتب HTML وCSS وJavaScript، جرّب مشروعك، واحفظ ملفاتك على جهازك.</p><div class="hero-actions"><button class="button button-primary" id="openEditorHome">افتح المحرر ←</button><button class="button button-quiet" id="homeImport">استيراد مشروع ZIP</button></div></div><div class="hero-art" aria-hidden="true"><div class="art-window"><div class="art-dots"><i></i><i></i><i></i></div><b>&lt;/&gt;</b><span>رفيقي كود</span><small>HTML · CSS · JS</small></div></div></section>
+  <section class="home-stats"><div><strong id="homeProjectCount">1</strong><span>مشاريع محفوظة</span></div><div><strong id="homeFileCount">3</strong><span>ملفات في المشروع</span></div><div><strong>100%</strong><span>حفظ محلي</span></div></section>
+  <section class="home-section"><div class="section-heading"><div><span class="eyebrow">تابع من حيث توقفت</span><h2>المشروع الحالي</h2></div><button class="text-button" data-screen="projects">عرض الكل ←</button></div><article class="home-project-card"><div class="home-project-icon">⌘</div><div class="home-project-info"><strong id="homeProjectName">مشروعي الأول</strong><small id="homeProjectMeta">3 ملفات · محفوظ على هذا الجهاز</small></div><button class="button button-primary" id="homeOpenCurrent">فتح المشروع</button></article></section>
+  <section class="home-section"><div class="section-heading"><div><span class="eyebrow">أدواتك الأساسية</span><h2>ماذا تريد أن تفعل؟</h2></div></div><div class="quick-grid"><button class="quick-card" id="homeNewProject"><span>＋</span><b>مشروع جديد</b><small>ابدأ مساحة عمل جديدة</small></button><button class="quick-card" id="homePreview"><span>▣</span><b>معاينة الموقع</b><small>شاهد نتيجة مشروعك</small></button><button class="quick-card" id="homeExport"><span>↓</span><b>نسخة احتياطية</b><small>صدّر ملفاتك ZIP</small></button><button class="quick-card" id="homeHelp"><span>ⓘ</span><b>دليل الاستخدام</b><small>تعرف على أدوات التطبيق</small></button></div></section>
+  <footer class="home-footer">رفيقي كود <span>•</span> بيئة تطوير ويب خفيفة تعمل محلياً</footer>
+</main>
+<main class="page-screen projects-screen" id="projectsScreen"><div class="page-title-row"><div><span class="eyebrow">مساحة العمل</span><h1>مشاريعي</h1><p>مشاريعك المحفوظة على هذا الجهاز.</p></div><button class="button button-primary" id="projectsNewBtn">＋ مشروع جديد</button></div><div class="projects-list" id="projectsList"></div><div class="import-hint"><b>هل لديك مشروع جاهز؟</b><span>استورد ملف ZIP أو ملف مشروع JSON لعرض ملفاته ومتابعة العمل عليه.</span><button class="button button-quiet" id="projectsImportBtn">استيراد مشروع</button></div></main>
+<main class="page-screen settings-screen" id="settingsScreen"><div class="page-title-row"><div><span class="eyebrow">تحكم بالتطبيق</span><h1>الإعدادات</h1><p>اضبط مساحة العمل بالطريقة التي تناسبك.</p></div></div><section class="settings-card"><h2>إعدادات المحرر</h2><label class="setting-row"><span><b>حجم خط الكود</b><small>تكبير النص لتسهيل القراءة</small></span><select id="fontSizeSetting" class="setting-select"><option value="11">صغير</option><option value="13" selected>متوسط</option><option value="15">كبير</option><option value="17">كبير جداً</option></select></label><label class="setting-row"><span><b>المعاينة المباشرة</b><small>تحديث المعاينة عند تعديل الكود</small></span><input type="checkbox" id="livePreviewSetting" checked></label></section><section class="settings-card"><h2>البيانات والخصوصية</h2><div class="setting-row"><span><b>الحفظ التلقائي</b><small>يحفظ المشاريع محلياً على جهازك</small></span><span class="setting-status">مفعّل</span></div><div class="setting-row"><span><b>ملفاتك</b><small>لا تُرفع إلى خادم من داخل التطبيق</small></span><span class="setting-status">محلية</span></div><button class="button button-quiet" id="settingsExportJson">تصدير نسخة JSON</button></section><section class="settings-card"><h2>حول التطبيق</h2><p>رفيقي كود — إصدار 1.1</p><p class="muted-copy">محرر عربي لإنشاء وتجربة مشاريع HTML وCSS وJavaScript.</p><button class="button button-quiet" id="settingsAbout">معلومات التطبيق</button></section></main>
+
+<main class="workspace" id="editorScreen">
       <aside class="sidebar" id="sidebar">
         <div class="side-heading">
           <div><span class="eyebrow">مساحة العمل</span><h1>مشروعي</h1></div>
