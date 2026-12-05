@@ -248,6 +248,17 @@ small{display:block;color:#74858d}` },
     }
   }
   function downloadBlob(blob, filename) {
+    if (window.RafikiNative && typeof window.RafikiNative.saveFile === "function") {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || "");
+        const base64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : "";
+        window.RafikiNative.saveFile(filename, base64, blob.type || "application/octet-stream");
+      };
+      reader.onerror = () => toast("تعذّر تجهيز الملف للحفظ.", "error");
+      reader.readAsDataURL(blob);
+      return;
+    }
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url; link.download = filename; document.body.appendChild(link); link.click(); link.remove();
@@ -412,7 +423,12 @@ small{display:block;color:#74858d}` },
   $("refreshPreviewBtn").addEventListener("click", () => { syncActiveToProject(); refreshPreview(); toast("تم تحديث المعاينة."); });
   $("newTabBtn").addEventListener("click", () => {
     syncActiveToProject();
-    const blob = new Blob([buildPreview()], {type:"text/html"});
+    const html = buildPreview();
+    if (window.RafikiNative && typeof window.RafikiNative.openPreview === "function") {
+      window.RafikiNative.openPreview(html);
+      return;
+    }
+    const blob = new Blob([html], {type:"text/html"});
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer";
