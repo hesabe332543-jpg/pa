@@ -16,7 +16,9 @@ jobs:
       - name: Get source
         uses: actions/checkout@v4
       - name: Check JavaScript syntax
-        run: node --check app.js
+        run: |
+          node --check app.js
+          node --check app-enhance.js
       - name: Check page references
         run: |
           node <<'NODE'
