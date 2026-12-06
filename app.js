@@ -350,7 +350,7 @@ small{display:block;color:#74858d}` },
       const extraLength = view.getUint16(pointer + 30,true);
       const commentLength = view.getUint16(pointer + 32,true);
       const localOffset = view.getUint32(pointer + 42,true);
-      const name = decoder.decode(bytes.slice(pointer + 46, pointer + 46 + nameLength)).replace(/\\\\/g,"/");
+      const name = decoder.decode(bytes.slice(pointer + 46, pointer + 46 + nameLength)).replace(/\\/g,"/");
       pointer += 46 + nameLength + extraLength + commentLength;
       if (name.endsWith("/") || !safeProjectPath(name)) continue;
       const ext = extension(name);
