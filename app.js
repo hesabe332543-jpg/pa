@@ -216,10 +216,13 @@ small{display:block;color:#74858d}` },
     const htmlFile = getFile("index.html") || project.files.find(f => extension(f.name) === "html");
     if (!htmlFile) return '<!doctype html><html lang="ar" dir="rtl"><body style="font-family:Arial;padding:30px">أضف ملف HTML باسم index.html لعرض مشروعك.</body></html>';
     let html = htmlFile.content;
-    const css = (getFile("style.css")?.content || "");
-    const js = (getFile("script.js")?.content || "");
+    const htmlDir = htmlFile.name.includes("/") ? htmlFile.name.slice(0, htmlFile.name.lastIndexOf("/") + 1) : "";
+    const cssFile = getFile(htmlDir + "style.css") || getFile("style.css") || project.files.find(f => /(^|\/)style\.css$/i.test(f.name));
+    const jsFile = getFile(htmlDir + "script.js") || getFile("script.js") || project.files.find(f => /(^|\/)script\.js$/i.test(f.name));
+    const css = cssFile?.content || "";
+    const js = jsFile?.content || "";
     html = html.replace(/<link\b[^>]*href=["'][^"']*style\.css[^"']*["'][^>]*>/gi, "");
-    html = html.replace(/<script\b[^>]*src=["'][^"']*script\.js[^"']*["'][^>]*>\s*<\/script>/gi, "");
+    html = html.replace(/<script\b[^>]*src=["'][^"']*script\.js[^"']*["']\s*>\s*<\/script>/gi, "");
     const safeCss = css.replace(/<\/style/gi, "<\\/style");
     const safeJs = js.replace(/<\/script/gi, "<\\/script");
     const styleTag = css ? "<style>\n" + safeCss + "\n</style>" : "";
@@ -386,10 +389,10 @@ small{display:block;color:#74858d}` },
         const totalBytes = files.reduce((sum, f) => sum + new TextEncoder().encode(f.content).length, 0);
         if (!files.length) throw new Error("لا توجد ملفات صالحة في المشروع.");
         if (totalBytes > MAX_PROJECT_BYTES) throw new Error("حجم المشروع أكبر من 2 ميجابايت.");
-        project = {name: typeof parsed.name === "string" ? parsed.name.slice(0,60) : "مشروع مستورد", files};
+        project = {id:"p-" + Date.now(), name: typeof parsed.name === "string" ? parsed.name.slice(0,60) : "مشروع مستورد", files};
       } else {
         const files = await importZip(await file.arrayBuffer());
-        project = {name:file.name.replace(/\.zip$/i,"").slice(0,60) || "مشروع مستورد", files};
+        project = {id:"p-" + Date.now(), name:file.name.replace(/\.zip$/i,"").slice(0,60) || "مشروع مستورد", files};
       }
       activeFile = getFile("index.html") ? "index.html" : project.files[0].name;
       openFiles = [activeFile]; saveProject(); openFile(activeFile); refreshPreview();
