@@ -147,7 +147,7 @@
     });
   });
 
-  $("fileManagerBtn").addEventListener("click",manageFiles);
+  $("fileManagerBtn").addEventListener("click",()=>{ $("codeEditor").dispatchEvent(new Event("input",{bubbles:true})); setTimeout(manageFiles,600); });
   $("homeNewProject").addEventListener("click",newProject);
   $("projectsNewBtn").addEventListener("click",newProject);
   $("homePreview").addEventListener("click",()=>{screen("editor");$("refreshPreviewBtn").click();});
