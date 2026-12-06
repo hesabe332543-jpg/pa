@@ -319,6 +319,11 @@ small{display:block;color:#74858d}` },
       toast("تم تجهيز ملف ZIP. يمكنك مشاركته أو الاحتفاظ به.");
     } catch (error) { toast("تعذّر إنشاء ملف ZIP.", "error"); console.error(error); }
   }
+  function safeProjectPath(name) {
+    if (typeof name !== "string" || !name.length || name.length > 180 || name.startsWith("/") || name.includes("\\\\") || /^[A-Za-z]:/.test(name)) return false;
+    const parts = name.replace(/\\\\/g,"/").split("/");
+    return parts.every(part => part && part !== "." && part !== ".." && !part.startsWith(".") && /^[\\w\\u0600-\\u06ff .-]{1,80}$/.test(part));
+  }
   async function inflateRaw(bytes) {
     if (typeof DecompressionStream === "undefined") throw new Error("هذا المتصفح لا يدعم فك ضغط ZIP المضغوط. جرّب ملف ZIP غير مضغوط أو استخدم ملف المشروع JSON.");
     const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
@@ -345,10 +350,11 @@ small{display:block;color:#74858d}` },
       const extraLength = view.getUint16(pointer + 30,true);
       const commentLength = view.getUint16(pointer + 32,true);
       const localOffset = view.getUint32(pointer + 42,true);
-      const name = decoder.decode(bytes.slice(pointer + 46, pointer + 46 + nameLength));
+      const name = decoder.decode(bytes.slice(pointer + 46, pointer + 46 + nameLength)).replace(/\\\\/g,"/");
       pointer += 46 + nameLength + extraLength + commentLength;
-      if (name.endsWith("/") || name.includes("/") || name.includes("\\") || name.startsWith(".")) continue;
-      if (!/^[\w\-. ]{1,80}$/.test(name)) continue;
+      if (name.endsWith("/") || !safeProjectPath(name)) continue;
+      const ext = extension(name);
+      if (!["html","htm","css","js","mjs","json","txt","md","svg","xml","webmanifest"].includes(ext)) continue;
       if (view.getUint32(localOffset,true) !== 0x04034b50) throw new Error("تعذّر قراءة أحد ملفات ZIP.");
       const localName = view.getUint16(localOffset + 26,true);
       const localExtra = view.getUint16(localOffset + 28,true);
