@@ -38,7 +38,7 @@ small{display:block;color:#74858d}` },
 });` }
   ];
 
-  let project = { name: "مشروعي الأول", files: defaultFiles.map(f => ({...f})) };
+  let project = { id: "p-" + Date.now(), name: "مشروعي الأول", files: defaultFiles.map(f => ({...f})) };
   let activeFile = "index.html";
   let openFiles = ["index.html", "style.css", "script.js"];
   let saveTimer = null;
