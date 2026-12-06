@@ -72,7 +72,27 @@
         body.querySelectorAll("li span").forEach((el,i)=>el.textContent=(p.files||[])[i].name);
         acts.innerHTML="";const b=document.createElement("button");b.className="button button-primary";b.textContent="إغلاق";b.onclick=()=>dlg.close();acts.appendChild(b);dlg.showModal();
       });
-      actions.append(open,inspect);card.append(icon,meta,actions);host.appendChild(card);
+      const rename=document.createElement("button");rename.className="button button-quiet";rename.textContent="إعادة تسمية";
+      rename.addEventListener("click",()=>{
+        const dlg=$("appDialog"),titleEl=$("dialogTitle"),body=$("dialogContent"),acts=$("dialogActions");
+        titleEl.textContent="إعادة تسمية المشروع";
+        body.innerHTML="<label class='field-label' for='renameProjectInput'>الاسم الجديد</label><input class='dialog-input' id='renameProjectInput' maxlength='60'>";
+        $("renameProjectInput").value=p.name||"مشروع";acts.innerHTML="";
+        const cancel=document.createElement("button");cancel.className="button button-quiet";cancel.textContent="إلغاء";cancel.onclick=()=>dlg.close();
+        const save=document.createElement("button");save.className="button button-primary";save.textContent="حفظ";
+        save.onclick=()=>{const name=$("renameProjectInput").value.trim();if(!name){$("renameProjectInput").focus();return;}p.name=name.slice(0,60);if(current&&current.id===p.id){current.name=p.name;originalSet.call(localStorage,KEY,JSON.stringify(current));}const pos=projects.findIndex(x=>x.id===p.id);if(pos>=0)projects[pos].name=p.name;originalSet.call(localStorage,LIBRARY,JSON.stringify(projects));dlg.close();renderProjects();refresh();};
+        acts.append(cancel,save);dlg.showModal();
+      });
+      const remove=document.createElement("button");remove.className="button button-danger";remove.textContent="حذف";
+      remove.addEventListener("click",()=>{
+        const dlg=$("appDialog"),titleEl=$("dialogTitle"),body=$("dialogContent"),acts=$("dialogActions");
+        titleEl.textContent="حذف المشروع؟";body.textContent="سيُحذف المشروع من قائمة المشاريع المحفوظة على هذا الجهاز. لا يمكن التراجع عن الحذف.";acts.innerHTML="";
+        const cancel=document.createElement("button");cancel.className="button button-quiet";cancel.textContent="إلغاء";cancel.onclick=()=>dlg.close();
+        const yes=document.createElement("button");yes.className="button button-danger";yes.textContent="حذف المشروع";
+        yes.onclick=()=>{projects=projects.filter(x=>x.id!==p.id);originalSet.call(localStorage,LIBRARY,JSON.stringify(projects));if(current&&current.id===p.id){const next=projects[0]||null;if(next){current=next;originalSet.call(localStorage,KEY,JSON.stringify(next));}else{current=null;originalSet.call(localStorage,KEY,"");}}dlg.close();renderProjects();refresh();};
+        acts.append(cancel,yes);dlg.showModal();
+      });
+      actions.append(open,inspect,rename,remove);card.append(icon,meta,actions);host.appendChild(card);
     });
     if(!all.length)host.textContent="لا توجد مشاريع محفوظة بعد.";
   }
@@ -101,6 +121,13 @@
   $("homeOpenCurrent").addEventListener("click",()=>screen("editor"));
   $("homeImport").addEventListener("click",()=>$("projectInput").click());
   $("projectsImportBtn").addEventListener("click",()=>$("projectInput").click());
+  $("projectSearch").addEventListener("input",e=>{
+    const q=e.target.value.trim().toLocaleLowerCase();
+    $("projectsList").querySelectorAll(".project-list-card").forEach(card=>{
+      card.hidden=!card.querySelector(".project-meta strong").textContent.toLocaleLowerCase().includes(q);
+    });
+  });
+
   $("homeNewProject").addEventListener("click",newProject);
   $("projectsNewBtn").addEventListener("click",newProject);
   $("homePreview").addEventListener("click",()=>{screen("editor");$("refreshPreviewBtn").click();});
