@@ -50,6 +50,11 @@ small{display:block;color:#74858d}` },
   }
   function extension(name) { return (name.split(".").pop() || "").toLowerCase(); }
   function getFile(name) { return project.files.find(f => f.name === name); }
+  function validProjectPath(name) {
+    return typeof name === "string" && name.length <= 180 && !name.startsWith("/") &&
+      !name.includes("\\") && name.split("/").every(part => part && part !== "." &&
+      part !== ".." && !part.startsWith(".") && /^[\w\u0600-\u06ff .-]{1,80}$/.test(part));
+  }
   function toast(message, type = "ok") {
     const item = document.createElement("div");
     item.className = "toast" + (type === "error" ? " error" : "");
@@ -85,7 +90,7 @@ small{display:block;color:#74858d}` },
       if (!raw) return;
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed.name === "string" && Array.isArray(parsed.files) && parsed.files.length) {
-        const valid = parsed.files.filter(f => f && typeof f.name === "string" && typeof f.content === "string" && /^[\w\-. ]{1,80}$/.test(f.name));
+        const valid = parsed.files.filter(f => f && typeof f.name === "string" && typeof f.content === "string" && validProjectPath(f.name));
         if (valid.length) project = { id: parsed.id || ("p-" + Date.now()), name: parsed.name.slice(0, 60), files: valid.slice(0, MAX_FILES) };
       }
     } catch (error) { console.warn("تعذّر تحميل الحفظ المحلي", error); }
@@ -377,7 +382,7 @@ small{display:block;color:#74858d}` },
       if (file.name.toLowerCase().endsWith(".json")) {
         const parsed = JSON.parse(await file.text());
         if (!parsed || !Array.isArray(parsed.files)) throw new Error("ملف المشروع JSON غير صحيح.");
-        const files = parsed.files.filter(f => f && typeof f.name === "string" && typeof f.content === "string" && /^[\w\-. ]{1,80}$/.test(f.name)).slice(0,MAX_FILES);
+        const files = parsed.files.filter(f => f && typeof f.name === "string" && typeof f.content === "string" && validProjectPath(f.name)).slice(0,MAX_FILES);
         const totalBytes = files.reduce((sum, f) => sum + new TextEncoder().encode(f.content).length, 0);
         if (!files.length) throw new Error("لا توجد ملفات صالحة في المشروع.");
         if (totalBytes > MAX_PROJECT_BYTES) throw new Error("حجم المشروع أكبر من 2 ميجابايت.");
