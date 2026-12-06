@@ -116,6 +116,25 @@
     };
     actions.append(cancel,create);dlg.showModal();
   }
+
+  function manageFiles() {
+    const KEY="rafiki-code-project-v1",dlg=$("appDialog"),title=$("dialogTitle"),body=$("dialogContent"),actions=$("dialogActions");
+    let data;try{data=JSON.parse(localStorage.getItem(KEY)||"null");}catch(_){data=null;}
+    if(!data||!Array.isArray(data.files)){alert("لا يوجد مشروع مفتوح.");return;}
+    const active=$("currentFileName").textContent;title.textContent="إدارة الملفات والمجلدات";body.innerHTML="";
+    const intro=document.createElement("p");intro.textContent="أنشئ مجلداً، أو غيّر مسار الملف الحالي لنقله أو إعادة تسميته.";
+    const fl=document.createElement("label");fl.className="field-label";fl.textContent="اسم مجلد جديد";fl.htmlFor="newFolderName";
+    const fi=document.createElement("input");fi.className="dialog-input";fi.id="newFolderName";fi.placeholder="مثلاً: images";fi.dir="ltr";
+    const pl=document.createElement("label");pl.className="field-label";pl.textContent="مسار الملف الحالي (للنقل أو إعادة التسمية)";pl.htmlFor="newFilePath";
+    const pi=document.createElement("input");pi.className="dialog-input";pi.id="newFilePath";pi.value=active;pi.dir="ltr";body.append(intro,fl,fi,pl,pi);actions.innerHTML="";
+    const close=document.createElement("button");close.className="button button-quiet";close.textContent="إغلاق";close.onclick=()=>dlg.close();
+    const create=document.createElement("button");create.className="button button-primary";create.textContent="إنشاء مجلد";
+    create.onclick=()=>{const folder=fi.value.trim().replace(/^\/+|\/+$/g,"");if(!/^[\w\u0600-\u06ff .-]{1,60}$/.test(folder)){alert("اكتب اسم مجلد بسيطاً.");return;}const name=folder+"/index.html";if(data.files.some(f=>f.name===name)){alert("هذا المجلد موجود بالفعل.");return;}if(data.files.length>=100){alert("وصل المشروع إلى الحد الأقصى للملفات.");return;}data.files.push({name,content:"<!doctype html>\n<html lang='ar' dir='rtl'>\n<head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>صفحة جديدة</title></head>\n<body><h1>مرحباً بك</h1></body>\n</html>"});localStorage.setItem(KEY,JSON.stringify(data));dlg.close();location.reload();};
+    const move=document.createElement("button");move.className="button button-primary";move.textContent="حفظ مسار الملف";
+    move.onclick=()=>{const path=pi.value.trim().replace(/^\/+|\/+$/g,""),valid=path.length<=180&&path.split("/").every(part=>part&&part!=="."&&part!==".."&&!part.startsWith(".")&&/^[\w\u0600-\u06ff .-]{1,80}$/.test(part));if(!valid){alert("المسار غير صالح. افصل المجلدات بعلامة /.");return;}if(data.files.some(f=>f.name===path&&f.name!==active)){alert("يوجد ملف بهذا المسار بالفعل.");return;}const file=data.files.find(f=>f.name===active);if(!file){alert("لم يتم العثور على الملف الحالي.");return;}file.name=path;localStorage.setItem(KEY,JSON.stringify(data));dlg.close();location.reload();};
+    actions.append(close,create,move);dlg.showModal();
+  }
+
   document.querySelectorAll("[data-screen]").forEach(b=>b.addEventListener("click",()=>screen(b.dataset.screen)));
   $("openEditorHome").addEventListener("click",()=>screen("editor"));
   $("homeOpenCurrent").addEventListener("click",()=>screen("editor"));
@@ -128,6 +147,7 @@
     });
   });
 
+  $("fileManagerBtn").addEventListener("click",manageFiles);
   $("homeNewProject").addEventListener("click",newProject);
   $("projectsNewBtn").addEventListener("click",newProject);
   $("homePreview").addEventListener("click",()=>{screen("editor");$("refreshPreviewBtn").click();});
