@@ -320,9 +320,9 @@ small{display:block;color:#74858d}` },
     } catch (error) { toast("تعذّر إنشاء ملف ZIP.", "error"); console.error(error); }
   }
   function safeProjectPath(name) {
-    if (typeof name !== "string" || !name.length || name.length > 180 || name.startsWith("/") || name.includes("\\\\") || /^[A-Za-z]:/.test(name)) return false;
-    const parts = name.replace(/\\\\/g,"/").split("/");
-    return parts.every(part => part && part !== "." && part !== ".." && !part.startsWith(".") && /^[\\w\\u0600-\\u06ff .-]{1,80}$/.test(part));
+    if (typeof name !== "string" || !name.length || name.length > 180 || name.startsWith("/") || name.includes("\\") || /^[A-Za-z]:/.test(name)) return false;
+    const parts = name.replace(/\\/g,"/").split("/");
+    return parts.every(part => part && part !== "." && part !== ".." && !part.startsWith(".") && /^[\w\u0600-\u06ff .-]{1,80}$/.test(part));
   }
   async function inflateRaw(bytes) {
     if (typeof DecompressionStream === "undefined") throw new Error("هذا المتصفح لا يدعم فك ضغط ZIP المضغوط. جرّب ملف ZIP غير مضغوط أو استخدم ملف المشروع JSON.");
