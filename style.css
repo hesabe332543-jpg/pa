@@ -56,3 +56,11 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 @media(max-width:650px){.workspace.active{display:block}.sidebar{top:105px}.workspace{min-height:calc(100vh - 105px)}}
 
 @media(max-width:650px){#editorScreen.active{display:block}}
+
+.project-search-wrap{display:flex;align-items:center;gap:10px;margin:0 0 15px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#101a23;color:var(--cyan)}
+.project-search-wrap span{font-size:22px}.project-search-wrap input{width:100%;padding:13px 0;background:transparent;border:0;outline:0;color:var(--text);font:inherit;font-size:12px}
+.button-danger{background:#351c24;border:1px solid #7d3949;color:#ff9aaa;border-radius:9px;padding:8px 11px;font-size:11px}
+.button-danger:hover{background:#51222f}
+.project-list-card[hidden]{display:none}
+.project-card-actions{gap:6px}
+@media(max-width:650px){.project-card-actions{padding-right:0}.project-card-actions .button{font-size:10px;padding:8px 9px}}
