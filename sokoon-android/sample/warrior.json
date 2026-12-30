@@ -1,0 +1,59 @@
+{
+  "title": "رحلة المحارب",
+  "bpm": 110,
+  "beatsPerBar": 4,
+  "bars": 8,
+  "tracks": [
+    {
+      "instrument": "drums",
+      "volume": 0.85,
+      "notes": [
+        {"note":"kick","beat":0,"length":0.5},
+        {"note":"hat","beat":1,"length":0.25},
+        {"note":"snare","beat":2,"length":0.5},
+        {"note":"hat","beat":3,"length":0.25},
+        {"note":"kick","beat":4,"length":0.5},
+        {"note":"snare","beat":6,"length":0.5},
+        {"note":"crash","beat":16,"length":2}
+      ]
+    },
+    {
+      "instrument": "guitar",
+      "volume": 0.65,
+      "notes": [
+        {"note":"E3","beat":0,"length":2},
+        {"note":"G3","beat":2,"length":2},
+        {"note":"A3","beat":4,"length":2},
+        {"note":"B3","beat":6,"length":2},
+        {"note":"E4","beat":16,"length":3},
+        {"note":"G4","beat":20,"length":3},
+        {"note":"A4","beat":24,"length":3},
+        {"note":"E4","beat":28,"length":4}
+      ]
+    },
+    {
+      "instrument": "bass",
+      "volume": 0.6,
+      "notes": [
+        {"note":"E2","beat":0,"length":4},
+        {"note":"G2","beat":4,"length":4},
+        {"note":"A2","beat":8,"length":4},
+        {"note":"B2","beat":12,"length":4},
+        {"note":"E2","beat":16,"length":4},
+        {"note":"G2","beat":20,"length":4},
+        {"note":"A2","beat":24,"length":4},
+        {"note":"E2","beat":28,"length":4}
+      ]
+    },
+    {
+      "instrument": "brass",
+      "volume": 0.35,
+      "notes": [
+        {"note":"E4","beat":16,"length":3},
+        {"note":"G4","beat":20,"length":3},
+        {"note":"A4","beat":24,"length":3},
+        {"note":"E5","beat":28,"length":4}
+      ]
+    }
+  ]
+}
